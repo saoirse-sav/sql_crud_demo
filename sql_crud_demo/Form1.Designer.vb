@@ -30,6 +30,9 @@ Partial Class Form1
         Me.txtAge = New System.Windows.Forms.TextBox()
         Me.txtEmail = New System.Windows.Forms.TextBox()
         Me.btnCreate = New System.Windows.Forms.Button()
+        Me.btnRead = New System.Windows.Forms.Button()
+        Me.DataGridView1 = New System.Windows.Forms.DataGridView()
+        CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'ButtonConnect
@@ -45,7 +48,7 @@ Partial Class Form1
         'Label1
         '
         Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(73, 114)
+        Me.Label1.Location = New System.Drawing.Point(115, 110)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(38, 13)
         Me.Label1.TabIndex = 1
@@ -53,7 +56,7 @@ Partial Class Form1
         '
         'txtName
         '
-        Me.txtName.Location = New System.Drawing.Point(118, 111)
+        Me.txtName.Location = New System.Drawing.Point(160, 107)
         Me.txtName.Name = "txtName"
         Me.txtName.Size = New System.Drawing.Size(157, 20)
         Me.txtName.TabIndex = 2
@@ -61,7 +64,7 @@ Partial Class Form1
         'Label2
         '
         Me.Label2.AutoSize = True
-        Me.Label2.Location = New System.Drawing.Point(82, 145)
+        Me.Label2.Location = New System.Drawing.Point(124, 141)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(29, 13)
         Me.Label2.TabIndex = 3
@@ -70,7 +73,7 @@ Partial Class Form1
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.Location = New System.Drawing.Point(73, 179)
+        Me.Label3.Location = New System.Drawing.Point(115, 175)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(35, 13)
         Me.Label3.TabIndex = 4
@@ -78,14 +81,14 @@ Partial Class Form1
         '
         'txtAge
         '
-        Me.txtAge.Location = New System.Drawing.Point(118, 142)
+        Me.txtAge.Location = New System.Drawing.Point(160, 138)
         Me.txtAge.Name = "txtAge"
         Me.txtAge.Size = New System.Drawing.Size(157, 20)
         Me.txtAge.TabIndex = 5
         '
         'txtEmail
         '
-        Me.txtEmail.Location = New System.Drawing.Point(118, 176)
+        Me.txtEmail.Location = New System.Drawing.Point(160, 172)
         Me.txtEmail.Name = "txtEmail"
         Me.txtEmail.Size = New System.Drawing.Size(157, 20)
         Me.txtEmail.TabIndex = 6
@@ -93,19 +96,39 @@ Partial Class Form1
         'btnCreate
         '
         Me.btnCreate.BackColor = System.Drawing.Color.PaleTurquoise
-        Me.btnCreate.Location = New System.Drawing.Point(134, 217)
+        Me.btnCreate.Location = New System.Drawing.Point(176, 213)
         Me.btnCreate.Name = "btnCreate"
         Me.btnCreate.Size = New System.Drawing.Size(118, 29)
         Me.btnCreate.TabIndex = 7
         Me.btnCreate.Text = "Create (Insert data)"
         Me.btnCreate.UseVisualStyleBackColor = False
         '
+        'btnRead
+        '
+        Me.btnRead.BackColor = System.Drawing.Color.PaleTurquoise
+        Me.btnRead.Location = New System.Drawing.Point(176, 248)
+        Me.btnRead.Name = "btnRead"
+        Me.btnRead.Size = New System.Drawing.Size(118, 29)
+        Me.btnRead.TabIndex = 8
+        Me.btnRead.Text = "READ (Get data)"
+        Me.btnRead.UseVisualStyleBackColor = False
+        '
+        'DataGridView1
+        '
+        Me.DataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        Me.DataGridView1.Location = New System.Drawing.Point(2, 310)
+        Me.DataGridView1.Name = "DataGridView1"
+        Me.DataGridView1.Size = New System.Drawing.Size(470, 150)
+        Me.DataGridView1.TabIndex = 9
+        '
         'Form1
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.SystemColors.Info
-        Me.ClientSize = New System.Drawing.Size(394, 313)
+        Me.ClientSize = New System.Drawing.Size(473, 463)
+        Me.Controls.Add(Me.DataGridView1)
+        Me.Controls.Add(Me.btnRead)
         Me.Controls.Add(Me.btnCreate)
         Me.Controls.Add(Me.txtEmail)
         Me.Controls.Add(Me.txtAge)
@@ -116,6 +139,7 @@ Partial Class Form1
         Me.Controls.Add(Me.ButtonConnect)
         Me.Name = "Form1"
         Me.Text = "Form1"
+        CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -129,4 +153,6 @@ Partial Class Form1
     Friend WithEvents txtAge As TextBox
     Friend WithEvents txtEmail As TextBox
     Friend WithEvents btnCreate As Button
+    Friend WithEvents btnRead As Button
+    Friend WithEvents DataGridView1 As DataGridView
 End Class
