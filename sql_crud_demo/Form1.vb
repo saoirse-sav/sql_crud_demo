@@ -52,4 +52,19 @@ Public Class Form1
             MsgBox(ex.Message)
         End Try
     End Sub
+
+    Private Sub DataGridView1_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DataGridView1.CellContentDoubleClick
+        If e.RowIndex >= 0 Then
+            Dim selectedRow As DataGridViewRow = DataGridView1.Rows(e.RowIndex)
+            txtName.Text = selectedRow.Cells("name").Value.ToString()
+            txtAge.Text = selectedRow.Cells("age").Value.ToString()
+            txtEmail.Text = selectedRow.Cells("email").Value.ToString()
+
+            txtHiddenId.Text = selectedRow.Cells("id").Value.ToString()
+        End If
+    End Sub
+
+    Private Sub btnUpdate_Click(sender As Object, e As EventArgs) Handles btnUpdate.Click
+        Dim query As String = "UPDATE `crud_demo_db`.`students_tbl` SET `name` = @name, `age` = @age, `email` = @email WHERE (`id` = @Id);"
+    End Sub
 End Class
