@@ -32,8 +32,9 @@ Partial Class Form1
         Me.btnCreate = New System.Windows.Forms.Button()
         Me.btnRead = New System.Windows.Forms.Button()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
-        Me.txtHiddenId = New System.Windows.Forms.TextBox()
+        Me.txtHiddenID = New System.Windows.Forms.TextBox()
         Me.btnUpdate = New System.Windows.Forms.Button()
+        Me.btnDelete = New System.Windows.Forms.Button()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -123,13 +124,13 @@ Partial Class Form1
         Me.DataGridView1.Size = New System.Drawing.Size(470, 150)
         Me.DataGridView1.TabIndex = 9
         '
-        'txtHiddenId
+        'txtHiddenID
         '
-        Me.txtHiddenId.Location = New System.Drawing.Point(160, 69)
-        Me.txtHiddenId.Name = "txtHiddenId"
-        Me.txtHiddenId.Size = New System.Drawing.Size(157, 20)
-        Me.txtHiddenId.TabIndex = 10
-        Me.txtHiddenId.Visible = False
+        Me.txtHiddenID.Location = New System.Drawing.Point(160, 69)
+        Me.txtHiddenID.Name = "txtHiddenID"
+        Me.txtHiddenID.Size = New System.Drawing.Size(157, 20)
+        Me.txtHiddenID.TabIndex = 10
+        Me.txtHiddenID.Visible = False
         '
         'btnUpdate
         '
@@ -141,14 +142,25 @@ Partial Class Form1
         Me.btnUpdate.Text = "UPDATE (Modify Existing Data)"
         Me.btnUpdate.UseVisualStyleBackColor = False
         '
+        'btnDelete
+        '
+        Me.btnDelete.BackColor = System.Drawing.Color.PaleTurquoise
+        Me.btnDelete.Location = New System.Drawing.Point(202, 252)
+        Me.btnDelete.Name = "btnDelete"
+        Me.btnDelete.Size = New System.Drawing.Size(175, 29)
+        Me.btnDelete.TabIndex = 12
+        Me.btnDelete.Text = "DELETE (Existing Data)"
+        Me.btnDelete.UseVisualStyleBackColor = False
+        '
         'Form1
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.SystemColors.Info
         Me.ClientSize = New System.Drawing.Size(473, 463)
+        Me.Controls.Add(Me.btnDelete)
         Me.Controls.Add(Me.btnUpdate)
-        Me.Controls.Add(Me.txtHiddenId)
+        Me.Controls.Add(Me.txtHiddenID)
         Me.Controls.Add(Me.DataGridView1)
         Me.Controls.Add(Me.btnRead)
         Me.Controls.Add(Me.btnCreate)
@@ -177,6 +189,7 @@ Partial Class Form1
     Friend WithEvents btnCreate As Button
     Friend WithEvents btnRead As Button
     Friend WithEvents DataGridView1 As DataGridView
-    Friend WithEvents txtHiddenId As TextBox
+    Friend WithEvents txtHiddenID As TextBox
     Friend WithEvents btnUpdate As Button
+    Friend WithEvents btnDelete As Button
 End Class
