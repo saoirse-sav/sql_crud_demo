@@ -40,7 +40,7 @@ Public Class Form1
     End Sub
 
     Private Sub btnRead_Click(sender As Object, e As EventArgs) Handles btnRead.Click
-        Dim query As String = "SELECT * FROM crud_demo_db.students_tbl;"
+        Dim query As String = "SELECT * FROM crud_demo_db.students_tbl WHERE is_deleted = 0;"
         Try
             Using conn As New MySqlConnection("server=localhost; userid=root; password=root; database=crud_demo_db;")
                 Dim adapter As New MySqlDataAdapter(query, conn)
@@ -48,6 +48,7 @@ Public Class Form1
                 adapter.Fill(table)
                 DataGridView1.DataSource = table
                 DataGridView1.Columns("id").Visible = False
+                DataGridView1.Columns("is_deleted").Visible = False
             End Using
         Catch ex As Exception
             MsgBox(ex.Message)
@@ -69,15 +70,18 @@ Public Class Form1
         Dim query As String = "UPDATE `crud_demo_db`.`students_tbl` SET `name` = @name, `age` = @age, `email` = @email WHERE (`id` = @Id);"
     End Sub
 
-    Private Sub btnDelete_Click(sender As Object, e As EventArgs) Handles btnDelete.Click
-        Dim query As String = "DELETE FROM `crud_demo_db`.`students_tbl` WHERE (`id` = @id)"
+    Private Sub ButtonDelete_Click(sender As Object, e As EventArgs) Handles btnDelete.Click
+        ' Dim query As String = "DELETE FROM `crud_demo_db`.`students_tbl` WHERE (`id` = @id);"
+        Dim query As String = "UPDATE `crud_demo_db`.`students_tbl` 
+                                SET is_deleted = 1
+                                WHERE (`id` = @id);"
         Try
             Using conn As New MySqlConnection("server=localhost; userid=root; password=root; database=crud_demo_db;")
                 conn.Open()
                 Using cmd As New MySqlCommand(query, conn)
                     cmd.Parameters.AddWithValue("@id", CInt(txtHiddenID.Text))
                     cmd.ExecuteNonQuery()
-                    MessageBox.Show("Record Deleted Successfully")
+                    MessageBox.Show("Record deleted successfully!")
                     txtName.Clear()
                     txtAge.Clear()
                     txtEmail.Clear()
@@ -85,7 +89,6 @@ Public Class Form1
                 End Using
             End Using
         Catch ex As Exception
-
             MsgBox(ex.Message)
         End Try
     End Sub
